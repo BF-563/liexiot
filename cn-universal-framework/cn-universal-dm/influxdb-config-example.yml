@@ -1,0 +1,42 @@
+﻿# InfluxDB 閰嶇疆绀轰緥
+# 璇峰皢姝ら厤缃坊鍔犲埌 application.yml 鎴?application-dev.yml 涓?
+influxdb:
+  # 鏄惁鍚敤 InfluxDB 瀛樺偍绛栫暐
+  enable: false
+  
+  # InfluxDB 鏈嶅姟鍦板潃
+  url: http://127.0.0.1:8086
+  
+  # InfluxDB Token锛堢敤浜庤韩浠介獙璇侊級
+  # 鍦?InfluxDB 2.x 涓紝浣跨敤 Token 鑰屼笉鏄敤鎴峰悕瀵嗙爜
+  token: your-influxdb-token-here
+  
+  # 缁勭粐鍚嶇О锛圤rganization锛?  org: liexiot
+  
+  # 瀛樺偍妗跺悕绉帮紙Bucket锛?  # 绫讳技浜庢暟鎹簱鐨勬蹇碉紝鐢ㄤ簬瀛樺偍鏃跺簭鏁版嵁
+  bucket: device_logs
+
+# InfluxDB 鏁版嵁淇濈暀绛栫暐璇存槑锛?# 1. InfluxDB 2.x 浣跨敤 Retention Policy 鑷姩娓呯悊杩囨湡鏁版嵁
+# 2. 寤鸿鍦?InfluxDB 绠＄悊鐣岄潰閰嶇疆淇濈暀绛栫暐锛屼緥濡傦細
+#    - 璁惧鏃ュ織淇濈暀 30 澶?#    - 灞炴€у厓鏁版嵁淇濈暀 90 澶?#    - 浜嬩欢鍏冩暟鎹繚鐣?365 澶?# 3. 杩欐牱鍙互閬垮厤鍦ㄥ簲鐢ㄥ眰鎵嬪姩鍒犻櫎瓒呭嚭 maxStorage 鐨勬棫璁板綍
+
+# InfluxDB 鏁版嵁妯″瀷璇存槑锛?# Measurement锛堟祴閲忓€硷紝绫讳技琛ㄥ悕锛?
+#   - device_log: 璁惧涓绘棩蹇?#   - property_metadata: 灞炴€у厓鏁版嵁鏃ュ織
+#   - event_metadata: 浜嬩欢鍏冩暟鎹棩蹇?#
+# Tags锛堟爣绛撅紝鐢ㄤ簬绱㈠紩鍜岃繃婊わ級:
+#   - productKey: 浜у搧鏍囪瘑
+#   - deviceId: 璁惧ID
+#   - iotId: 璁惧鍞竴ID
+#   - messageType: 娑堟伅绫诲瀷锛圥ROPERTIES/EVENT/FUNCTIONS绛夛級
+#   - event: 浜嬩欢鏍囪瘑
+#   - property: 灞炴€ф爣璇?#
+# Fields锛堝瓧娈碉紝瀛樺偍瀹為檯鏁版嵁锛?
+#   - content: 鍐呭鏁版嵁
+#   - deviceName: 璁惧鍚嶇О
+#   - commandId: 鍛戒护ID
+#   - commandStatus: 鍛戒护鐘舵€?#   - point: 鍦扮悊浣嶇疆
+#   - ext1/ext2/ext3: 鎵╁睍瀛楁
+#
+# Timestamp锛堟椂闂存埑锛?
+#   - 浣跨敤鏁版嵁浜х敓鐨勫疄闄呮椂闂翠綔涓烘椂闂存埑
+

@@ -1,0 +1,534 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://maven.apache.org/POM/4.0.0"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <artifactId>cn-universal-web</artifactId>
+  <description>Demo project for Spring Boot</description>
+  <modelVersion>4.0.0</modelVersion>
+  <name>cn-universal-web</name>
+  <parent>
+    <artifactId>cn-universal</artifactId>
+    <groupId>cn.universal.iot</groupId>
+    <version>1.5-SNAPSHOT</version>
+  </parent>
+  <properties>
+    <maven.test.skip>true</maven.test.skip>
+    <java.version>21</java.version>
+    <mysql-connector-java.version>9.5.0</mysql-connector-java.version>
+  </properties>
+  <dependencies>
+    <!-- 浠pring-boot-starter鐨勬柟寮忓紩鐢?-->
+    <dependency>
+      <groupId>com.github.xiaoymin</groupId>
+      <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+      <version>${knife4j.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>commons-logging</groupId>
+          <artifactId>commons-logging</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>com.alibaba</groupId>
+      <artifactId>transmittable-thread-local</artifactId>
+      <version>2.12.2</version>
+      <exclusions>
+        <exclusion>
+          <groupId>commons-logging</groupId>
+          <artifactId>commons-logging</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <!-- https://mvnrepository.com/artifact/org.aspectj/aspectjweaver -->
+    <dependency>
+      <groupId>org.aspectj</groupId>
+      <artifactId>aspectjweaver</artifactId>
+      <version>1.9.6</version>
+      <exclusions>
+        <exclusion>
+          <groupId>commons-logging</groupId>
+          <artifactId>commons-logging</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <artifactId>spring-boot-starter-web</artifactId>
+      <exclusions>
+        <exclusion>
+          <artifactId>slf4j-log4j12</artifactId>
+          <groupId>org.slf4j</groupId>
+        </exclusion>
+        <exclusion>
+          <groupId>commons-logging</groupId>
+          <artifactId>commons-logging</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-tomcat</artifactId>
+        </exclusion>
+      </exclusions>
+      <!--鎺掗櫎杩欎釜slf4j-log4j12-->
+      <groupId>org.springframework.boot</groupId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-undertow</artifactId>
+    </dependency>
+
+
+    <dependency>
+      <artifactId>cn-universal-core</artifactId>
+      <groupId>cn.universal.iot</groupId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <artifactId>cn-universal-quartz</artifactId>
+      <groupId>cn.universal.iot</groupId>
+      <version>${project.version}</version>
+    </dependency>
+
+    <dependency>
+      <artifactId>cn-universal-admin</artifactId>
+      <groupId>cn.universal.iot</groupId>
+      <version>${project.version}</version>
+    </dependency>
+
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <dependency>
+      <artifactId>cn-universal-dm</artifactId>
+      <groupId>cn.universal.iot</groupId>
+      <version>${project.version}</version>
+    </dependency>
+    <!--    <dependency>-->
+    <!--      <artifactId>cn-universal-rocketmq</artifactId>-->
+    <!--      <groupId>cn.universal.platform</groupId>-->
+    <!--      <version>${project.version}</version>-->
+    <!--    </dependency>-->
+    <dependency>
+      <artifactId>mysql-connector-j</artifactId>
+      <groupId>com.mysql</groupId>
+      <version>${mysql-connector-java.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-api</artifactId>
+      <version>0.11.5</version>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-impl</artifactId>
+      <version>0.11.5</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.jsonwebtoken</groupId>
+      <artifactId>jjwt-jackson</artifactId>
+      <version>0.11.5</version>
+      <scope>runtime</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.12</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+      <exclusions>
+        <exclusion>
+          <groupId>org.junit.vintage</groupId>
+          <artifactId>junit-vintage-engine</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.vaadin.external.google</groupId>
+          <artifactId>android-json</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <!--    闃块噷浜戞棩蹇楁帹閫?->
+    <dependency>
+      <groupId>com.google.protobuf</groupId>
+      <artifactId>protobuf-java</artifactId>
+      <version>3.11.4</version>
+    </dependency>
+    <!-- Validation渚濊禆 -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.universal.iot</groupId>
+      <artifactId>cn-wvp-protocol</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>cn.universal.iot</groupId>
+      <artifactId>cn-universal-mqtt-protocol</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>cn.universal.iot</groupId>
+      <artifactId>cn-universal-http-protocol</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>cn.universal.iot</groupId>
+      <artifactId>liexiot-jar-deiver-extend-plugins</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.pulsar</groupId>
+      <artifactId>pulsar-client</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>commons-logging</groupId>
+          <artifactId>commons-logging</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>org.springdoc</groupId>
+      <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+      <version>2.5.0</version>
+    </dependency>
+    <!-- 寮哄埗鎸囧畾 logback 1.4.14 鐗堟湰锛屽吋瀹?Spring Boot 3.x -->
+    <dependency>
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-classic</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-core</artifactId>
+    </dependency>
+    <!--    <dependency>-->
+    <!--      <groupId>org.apache.rocketmq</groupId>-->
+    <!--      <artifactId>rocketmq-spring-boot-starter</artifactId>-->
+    <!--      <version>${rocketmq.version}</version>-->
+    <!--      <exclusions>-->
+    <!--        <exclusion>-->
+    <!--          <groupId>commons-logging</groupId>-->
+    <!--          <artifactId>commons-logging</artifactId>-->
+    <!--        </exclusion>-->
+    <!--        &lt;!&ndash; 鎺掗櫎鍐茬獊鐨刯avax.annotation渚濊禆 &ndash;&gt;-->
+    <!--        <exclusion>-->
+    <!--          <groupId>org.apache.tomcat</groupId>-->
+    <!--          <artifactId>annotations-api</artifactId>-->
+    <!--        </exclusion>-->
+    <!--      </exclusions>-->
+    <!--    </dependency>-->
+    <dependency>
+      <groupId>io.lettuce</groupId>
+      <artifactId>lettuce-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-pool2</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.universal.iot</groupId>
+      <artifactId>cn-universal-security</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-logging</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.security</groupId>
+      <artifactId>spring-security-oauth2-authorization-server</artifactId>
+      <exclusions>
+        <exclusion>
+          <groupId>commons-logging</groupId>
+          <artifactId>commons-logging</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <!-- Spring Boot Cache Starter -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-cache</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.universal.iot</groupId>
+      <artifactId>liexiot-web-ide-debug-plugins</artifactId>
+      <version>${project.version}</version>
+      <scope>compile</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.projectlombok</groupId>
+      <artifactId>lombok</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>cn.universal.iot</groupId>
+      <artifactId>cn-universal-data-bridge-web</artifactId>
+      <version>${project.version}</version>
+    </dependency>
+  </dependencies>
+  <build>
+    <finalName>cn-universal-web</finalName>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <!--2 鎸夐渶澶嶅埗鎵€鏈夐渶鐨刾rofile鏂囦欢-->
+        <filtering>true</filtering>
+        <includes>
+          <include>application.properties</include>
+          <include>ip2region_v4.xdb</include>
+          <include>application-${profileActive}.properties</include>
+          <include>/log/logback-${profileActive}.xml</include>
+          <include>banner.txt</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <!--2 鎸夐渶澶嶅埗鎵€鏈夐渶鐨刾rofile鏂囦欢-->
+        <filtering>true</filtering>
+        <includes>
+          <include>logback-spring.xml</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+      <!-- 渚濊禆涓庨噸澶嶇被瀹夊叏瑙勫垯锛岄伩鍏嶅紩鍏ラ珮椋庨櫓缁勪欢涓庣被鍐茬獊 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.3.0</version>
+        <executions>
+          <execution>
+            <id>enforce-security</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <!-- 褰撳墠闃舵浠ヨ鍛婃彁绀轰负涓伙紝涓嶄腑鏂瀯寤恒€傚悗缁彲鍒囨崲涓轰弗鏍煎け璐ャ€?-->
+              <fail>false</fail>
+              <rules>
+                <requireMavenVersion>
+                  <version>[3.8.1,)</version>
+                </requireMavenVersion>
+                <!-- 渚濊禆鐗堟湰涓婇檺涓庢敹鏁涙€ф鏌ワ紝閬垮厤鍐茬獊涓庢綔鍦ㄩ闄?-->
+                <requireUpperBoundDeps/>
+                <dependencyConvergence/>
+                <bannedDependencies>
+                  <excludes>
+                    <!-- 閬垮厤寮曞叆宸茬煡椋庨櫓鏃ュ織缁勪欢 -->
+                    <exclude>commons-logging:commons-logging</exclude>
+                    <exclude>log4j:log4j</exclude>
+                  </excludes>
+                </bannedDependencies>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <configuration>
+          <!--           鍘婚櫎resources涓嬬殑鎵€鏈夋枃浠?->
+          <excludes>
+            <exclude>**/*.yml</exclude>
+            <exclude>**/*.properties</exclude>
+            <exclude>**/*.settings</exclude>
+            <exclude>**/*.xml</exclude>
+            <exclude>static/**</exclude>
+            <exclude>templates/**</exclude>
+          </excludes>
+          <archive>
+            <manifest>
+              <addClasspath>true</addClasspath>
+              <!--MANIFEST.MF 涓?Class-Path 鍔犲叆鍓嶇紑-->
+              <classpathPrefix>lib/</classpathPrefix>
+              <!--jar鍖呬笉鍖呭惈鍞竴鐗堟湰鏍囪瘑-->
+              <useUniqueVersions>false</useUniqueVersions>
+              <!--鎸囧畾鍏ュ彛绫?->
+              <mainClass>cn.universal.CnUniversalIoTApplication</mainClass>
+            </manifest>
+            <manifestEntries>
+              <!--MANIFEST.MF 涓?Class-Path 鍔犲叆璧勬簮鏂囦欢鐩綍-->
+              <Class-Path>/resources</Class-Path>
+            </manifestEntries>
+          </archive>
+          <outputDirectory>${project.build.directory}/dist</outputDirectory>
+        </configuration>
+      </plugin>
+
+      <!--鎷疯礉渚濊禆 copy-dependencies-->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-dependencies</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>target/lib</outputDirectory>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.0.2</version>
+        <configuration>
+          <delimiters>
+            <delimiter>${*}</delimiter><!-- to keep the default behavior -->
+            <delimiter>@</delimiter><!-- Spring Boot 鐨勬柟寮?-->
+          </delimiters>
+          <encoding>utf-8</encoding>
+          <useDefaultDelimiters>true</useDefaultDelimiters>
+          <nonFilteredFileExtensions><!-- 涓嶆浛鎹㈢殑鏂囦欢绫诲瀷 -->
+            <nonFilteredFileExtension>jar</nonFilteredFileExtension>
+          </nonFilteredFileExtensions>
+        </configuration>
+      </plugin>
+
+
+      <!--spring boot repackage锛屼緷璧?maven-jar-plugin 鎵撳寘鐨刯ar鍖?閲嶆柊鎵撳寘鎴?spring boot 鐨刯ar鍖?->
+      <!--      <plugin>-->
+      <!--        <groupId>org.springframework.boot</groupId>-->
+      <!--        <artifactId>spring-boot-maven-plugin</artifactId>-->
+      <!--        <version>${spring-boot.version}</version>-->
+      <!--        <configuration>-->
+      <!--          <mainClass>cn.universal.CnUniversalIoTApplicationtion</mainClass>-->
+      <!--          <classifier>${profileActive}</classifier>-->
+      <!--          <executable>true</executable>-->
+      <!--          <includeSystemScope>true</includeSystemScope>-->
+      <!--          <addResources>true</addResources>-->
+      <!--        </configuration>-->
+      <!--        <executions>-->
+      <!--          <execution>-->
+      <!--            <goals>-->
+      <!--              <goal>repackage</goal>-->
+      <!--            </goals>-->
+      <!--          </execution>-->
+      <!--        </executions>-->
+      <!--      </plugin>-->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-assembly-plugin</artifactId>
+        <version>3.0.0</version>
+        <configuration>
+          <!-- not append assembly id in release file name -->
+          <appendAssemblyId>false</appendAssemblyId>
+          <descriptors>
+            <descriptor>src/main/assembly/release.xml</descriptor>
+          </descriptors>
+        </configuration>
+        <executions>
+          <execution>
+            <id>make-assembly</id>
+            <phase>package</phase>
+            <goals>
+              <goal>single</goal>
+            </goals>
+          </execution>
+        </executions>
+
+      </plugin>
+      <!--git-commit-id-plugin 鎻掍欢锛岀敤浜庡疄鐜版墦鍖呭甫git鐗堟湰淇℃伅-->
+      <!-- https://github.com/git-commit-id/git-commit-id-maven-plugin/blob/version4.x-old-coordinates/maven/docs/using-the-plugin.md -->
+      <plugin>
+        <groupId>pl.project13.maven</groupId>
+        <artifactId>git-commit-id-plugin</artifactId>
+        <version>4.0.0</version>
+        <executions>
+          <execution>
+            <id>get-the-git-infos</id>
+            <goals>
+              <goal>revision</goal>
+            </goals>
+            <phase>initialize</phase>
+          </execution>
+        </executions>
+        <configuration>
+          <dateFormat>yyyy-MM-dd HH:mm:ss</dateFormat>
+          <generateGitPropertiesFile>true</generateGitPropertiesFile>
+          <format>json</format>
+          <generateGitPropertiesFilename>${project.build.directory}/dist/version.json
+          </generateGitPropertiesFilename>
+          <includeOnlyProperties>
+            <includeOnlyProperty>^git.build.(time|version)$</includeOnlyProperty>
+            <includeOnlyProperty>^git.commit.id.(full)$</includeOnlyProperty>
+            <includeOnlyProperty>^git.commit.user.name$</includeOnlyProperty>
+            <includeOnlyProperty>^git.commit.time</includeOnlyProperty>
+            <includeOnlyProperty>^git.commit.message.short</includeOnlyProperty>
+            <includeOnlyProperty>^git.branch</includeOnlyProperty>
+          </includeOnlyProperties>
+          <commitIdGenerationMode>full</commitIdGenerationMode>
+        </configuration>
+      </plugin>
+
+      <!-- Spring Boot Maven 鎻掍欢 -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <version>${spring-boot.version}</version>
+      </plugin>
+
+
+      <!-- GraalVM Native Maven 鎻掍欢 -->
+
+      <!-- Maven 缂栬瘧鎻掍欢 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+        <configuration>
+          <source>21</source>
+          <target>21</target>
+          <encoding>UTF-8</encoding>
+          <!-- 榛樿淇濈暀鍙傛暟鍚嶏紙寮€鍙?娴嬭瘯鍙嬪ソ锛夛紝鍦?prod/docker profile 涓鐩栦负鏇翠弗鏍艰缃?-->
+          <parameters>true</parameters>
+        </configuration>
+      </plugin>
+    </plugins>
+
+    <!-- 濡傞渶鍦?IDE 涓拷鐣?maven-dependency-plugin 鐨勬墽琛岋紝璇峰皢 m2e lifecycle-mapping
+         鏀剧疆鍦ㄩ《灞傝仛鍚?POM 鐨?pluginManagement 涓紝閬垮厤瀛愭ā鍧楄Е鍙?Plugin not found銆?-->
+  </build>
+  <!--MAVEN鎵撳寘閫夋嫨杩愯鐜-->
+  <!-- 1:local(榛樿) 鏈湴 2:platform:寮€鍙戠幆澧?3:test 4:uat 鐢ㄦ埛楠屾敹娴嬭瘯 5.pro:鐢熶骇鐜-->
+  <profiles>
+    <profile>
+      <id>local</id>
+      <properties>
+        <profileActive>local</profileActive>
+      </properties>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+    </profile>
+    <profile>
+      <id>dev</id>
+      <properties>
+        <profileActive>dev</profileActive>
+      </properties>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+    </profile>
+    <profile>
+      <id>docker</id>
+      <properties>
+        <profileActive>docker</profileActive>
+      </properties>
+      <activation>
+        <activeByDefault>false</activeByDefault>
+      </activation>
+    </profile>
+  </profiles>
+</project>

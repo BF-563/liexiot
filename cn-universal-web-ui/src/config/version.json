@@ -1,0 +1,19 @@
+﻿{
+  "currentVersion": "2.1.0",
+  "changelogUrl": "https://gitee.com/LiexIoT/Universal-IoT-Java/releases",
+  "apiEndpoint": "",
+  "checkInterval": 300000,
+  "announcement": {
+    "enabled": false,
+    "title": "",
+    "content": "",
+    "voteLink": "",
+    "voteText": "",
+    "projectLink": "",
+    "projectText": "",
+    "notice": "",
+    "showOnce": false
+  },
+  "versions": []
+}
+
